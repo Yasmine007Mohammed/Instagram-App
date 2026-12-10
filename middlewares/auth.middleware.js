@@ -3,7 +3,7 @@ import asynchandler from 'express-async-handler';
 import User from '../models/user.model.js';
 import apiError from '../utils/apiError.js';
 
-const auth = asynchandler(async (req, res, next) => {
+const authenticate  = asynchandler(async (req, res, next) => {
     // check if token exists
     const token = req.cookies.jwt;
     if (!token) {
@@ -26,4 +26,4 @@ const auth = asynchandler(async (req, res, next) => {
     next();
 });
 
-export default auth;
+export default authenticate;

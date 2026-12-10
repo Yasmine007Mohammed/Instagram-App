@@ -2,8 +2,8 @@ import asyncHandler from "express-async-handler";
 import sendEmail from "../utils/sendEmail.js";
 import User from "../models/user.model.js";
 import generateToken from "../utils/createToken.js";
-import bcrypt from "bcryptjs";
 import ApiError from '../utils/apiError.js';
+import crypto from 'crypto';
 
 // import { use } from "passport";
 
@@ -83,7 +83,7 @@ export const forgotPassword = asyncHandler(async (req, res, next) => {
     }
 
     // generate OTP
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const otp = crypto.randomInt(100000, 1000000).toString();
 
     user.resetOtp = otp;
     user.otpExpires = Date.now() + 5 * 60 * 1000; 
@@ -123,7 +123,7 @@ export const verifyOtp = asyncHandler(async (req, res, next) => {
     } 
     if(user.resetOtp !== otp || user.otpExpires < Date.now()){
         return next(new ApiError('Invalid OTP or expired', 400))
-    }
+    } 
 
     user.isOtpVerified = true;
     user.resetOtp = undefined;

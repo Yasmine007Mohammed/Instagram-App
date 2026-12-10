@@ -1,9 +1,9 @@
 import express from 'express';
-import auth from '../middlewares/auth.middleware.js';
+import authenticate from '../middlewares/auth.middleware.js';
 import { getCurrentUser } from '../controllers/user.controller.js';
 
 
 const router = express.Router();
-router.get('/profile', auth, getCurrentUser)
+router.get('/profile', authenticate, getCurrentUser)
 
 export default router;

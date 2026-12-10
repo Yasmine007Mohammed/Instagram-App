@@ -8,4 +8,11 @@ export const getCurrentUser = asyncHandler(async (req, res) => {
     }
 
     res.status(200).json({ user });
-})  
+});
+
+export const suggestedUsers = asyncHandler(async (req, res) => {
+    const users = await User.find({
+        _id: { $ne: req.user.id }
+    }).select('-password');
+    return res.status(200).json({ users });
+});
